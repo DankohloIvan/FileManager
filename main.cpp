@@ -4,35 +4,24 @@ int main() {
 	FileManager fileManager;
 	fileManager.AddDrive(new Drive("Disk"));
 	fileManager.setCurrentDrive(0);
+	Drive* drive = fileManager.getCurrentDrive();
 
-	fileManager.addFolder(new Folder("Base"));
-	fileManager.setCurrentFolder(0);
 
-	fileManager.addFolder(new Folder("Child_1"));
+	/*fileManager.printCurrentCatalog();*/
 
-	fileManager.addFolder(new Folder("Child_2"));
+	fileManager.createFolder("Base_0");
+	fileManager.createFolder("Base_1");
+	fileManager.createFolder("Base_2");
 
-	fileManager.addFolder(new Folder("Child_3"));
+	//fileManager.createFolder("Child");
+	//fileManager.setIndex(0);
+	//fileManager.setCurrentCatalog();
 
-	fileManager.goBack();
+	//fileManager.createFolder("Child^2");
+	//fileManager.setIndex(0);
+	//fileManager.setCurrentCatalog();
 
-	fileManager.printDrives();
-
-	fileManager.setCurrentFolder(0);
-	
-	fileManager.goBack();
-
-	std::cout << "Current folder: ";
-	Folder* currentFolder = fileManager.getCurrentFolder();
-	currentFolder->print();
-	currentFolder->printRoot();
-
-	//Folder* baseFolder = fileManager.getBaseFolder();
-	/*std::cout << "Current base folder: ";
-	baseFolder->print();
-	baseFolder->printRoot();*/
-
-	
+	fileManager.menu();
 
 	return 0;
 }
