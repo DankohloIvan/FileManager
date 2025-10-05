@@ -2,6 +2,12 @@
 
 #include "File.h"
 
-void File::print() {
+File::File(std::string name)
+{
+	this->name = name;
+}
+
+void File::printContent() {
+	printName();
 	std::cout << data << "\n";
 }

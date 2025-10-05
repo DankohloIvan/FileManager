@@ -3,20 +3,19 @@
 #include "Folder.h"
 
 class Drive {
-	int root = 0;
-	Folder* currentFolder;
-	Folder* baseFolder;
+	std::shared_ptr<Catalog> currentCatalog;
+	std::shared_ptr<Catalog> previousCatalog;
 	std::string name;
-	std::vector<File*> files;
-	std::vector<Folder*> folders;
+	std::vector<std::shared_ptr<Catalog>> roots;
 public:
 	Drive(std::string name);
 	void printContent();
-	void addFile(File* file);
-	void addFolder(Folder* folder);
+	void addCatalog(std::shared_ptr<Catalog> catalog);
 	void setCurrentFolder(int rootIndex);
 	void goBack();
-	Folder* getCurrentFolder();
-	Folder* getBaseFolder();
-	int getCurrentRoot() { return root; };
+	std::shared_ptr<Catalog> getCurrentCatalog();
+	std::shared_ptr<Catalog> getBaseFolder();
+	
+	std::vector<std::shared_ptr<Catalog>>& getRoots();
+	std::vector<std::shared_ptr<Catalog>>& getCurrentCatalogs();
 };

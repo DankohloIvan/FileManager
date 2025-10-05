@@ -1,6 +1,6 @@
 #include "Drive.h"
 
-Drive::Drive(std::string name) : name(name), currentFolder(nullptr), baseFolder(nullptr)
+Drive::Drive(std::string name) : name(name), currentCatalog(nullptr), previousCatalog(nullptr)
 {
 
 }
@@ -8,60 +8,84 @@ Drive::Drive(std::string name) : name(name), currentFolder(nullptr), baseFolder(
 void Drive::printContent()
 {
 	std::cout << name << ":\n";
-	for (int i = 0; i < folders.size(); ++i) {
+	for (int i = 0; i < roots.size(); ++i) {
 		std::cout << "    ";
-		folders[i]->printContent();
-	}
-	for (int i = 0; i < files.size(); ++i) {
-		files[i]->print();
+		roots[i]->printContent();
 	}
 }
 
-void Drive::addFile(File* file)
+void Drive::addCatalog(std::shared_ptr<Catalog> catalog)
 {
-	files.push_back(file);
-}
+	if (!catalog) {
+		std::cout << "Catalog not added\n";
+		return;
+	}
 
-void Drive::addFolder(Folder* folder)
-{
-	if (currentFolder == nullptr) {
-		folders.push_back(folder);
+	if (!currentCatalog) {
+		catalog->setBase(nullptr);
+		roots.push_back(std::move(catalog));
 	}
 	else {
-		currentFolder->addFolder(folder);
+		catalog->setBase(currentCatalog);
+		currentCatalog->addCatalog(std::move(catalog));
 	}
-
-	folder->setRoot(root);
-	root++;
 }
 
 void Drive::setCurrentFolder(int rootIndex)
 {
-	if (currentFolder == nullptr) {
-		if (rootIndex >= 0 && rootIndex < folders.size())
-			
-			currentFolder = folders[rootIndex];
+	if (currentCatalog == nullptr) {
+		if (rootIndex >= 0 && rootIndex < roots.size()) {
+			currentCatalog = roots[rootIndex];
+		}
 	}
 	else {
-		std::vector<Folder*>& children = currentFolder->getFolders();
+		std::vector<std::shared_ptr<Catalog>>& children = currentCatalog->getCatalogs();
 		if (rootIndex >= 0 && rootIndex < children.size()) {
-			baseFolder = currentFolder;
-			currentFolder = children[rootIndex];
+			previousCatalog = currentCatalog;
+			currentCatalog = children[rootIndex];
+			currentCatalog->setBase(previousCatalog);
 		}
 	}
 }
 
 void Drive::goBack()
 {
-	currentFolder = baseFolder;
+	if (currentCatalog->getBase() == nullptr) {
+		currentCatalog = nullptr;
+		return;
+	}
+
+	std::shared_ptr<Catalog> prev = currentCatalog->getBase()->getBase();
+
+	if (prev == nullptr) {
+		previousCatalog = nullptr;
+		currentCatalog = currentCatalog->getBase();
+	}
+	else {
+		previousCatalog = prev;
+		currentCatalog = currentCatalog->getBase();
+	}
 }
 
-Folder* Drive::getCurrentFolder()
+std::shared_ptr<Catalog> Drive::getCurrentCatalog()
 {
-	return currentFolder;
+	return currentCatalog;
 }
 
-Folder* Drive::getBaseFolder()
+std::shared_ptr<Catalog> Drive::getBaseFolder()
 {
-	return baseFolder;
+	return previousCatalog;
+}
+
+std::vector<std::shared_ptr<Catalog>>& Drive::getRoots()
+{
+	return roots;
+}
+
+std::vector<std::shared_ptr<Catalog>>& Drive::getCurrentCatalogs()
+{
+	if (currentCatalog == nullptr) {
+		return roots;
+	}
+	return currentCatalog->getCatalogs();
 }

@@ -1,12 +1,11 @@
 #pragma once
 
-#include <iostream>
-#include <fstream>
-#include <string>
+#include "Catalog.h"
 
-class File {
+class File : public Catalog{
 	std::string data;
 public:
 	File() = default;
-	void print();
+	File(std::string name);
+	/*void printContent() override;*/
 };
