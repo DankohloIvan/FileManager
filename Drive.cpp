@@ -5,12 +5,12 @@ Drive::Drive(std::string name) : name(name), currentCatalog(nullptr), previousCa
 
 }
 
-void Drive::printContent()
+void Drive::printContent(int margin)
 {
-	std::cout << name << ":\n";
+	std::cout << name << '\n';
 	for (int i = 0; i < roots.size(); ++i) {
-		std::cout << "    ";
-		roots[i]->printContent();
+		std::shared_ptr<Catalog> root = roots[i];
+		root->printAllContent(margin + 1);
 	}
 }
 
@@ -39,7 +39,7 @@ void Drive::setCurrentFolder(int rootIndex)
 		}
 	}
 	else {
-		std::vector<std::shared_ptr<Catalog>>& children = currentCatalog->getCatalogs();
+		std::vector<std::shared_ptr<Catalog>>& children = currentCatalog->getContent();
 		if (rootIndex >= 0 && rootIndex < children.size()) {
 			previousCatalog = currentCatalog;
 			currentCatalog = children[rootIndex];
@@ -50,13 +50,14 @@ void Drive::setCurrentFolder(int rootIndex)
 
 void Drive::goBack()
 {
+	if (currentCatalog == nullptr) {
+		return;
+	}
 	if (currentCatalog->getBase() == nullptr) {
 		currentCatalog = nullptr;
 		return;
 	}
-
 	std::shared_ptr<Catalog> prev = currentCatalog->getBase()->getBase();
-
 	if (prev == nullptr) {
 		previousCatalog = nullptr;
 		currentCatalog = currentCatalog->getBase();
@@ -87,5 +88,41 @@ std::vector<std::shared_ptr<Catalog>>& Drive::getCurrentCatalogs()
 	if (currentCatalog == nullptr) {
 		return roots;
 	}
-	return currentCatalog->getCatalogs();
+	return currentCatalog->getContent();
+}
+
+std::vector<std::shared_ptr<Catalog>> Drive::searchByMaskCatalogs(std::string mask)
+{
+	std::vector<std::shared_ptr<Catalog>> result;
+
+	for (std::shared_ptr<Catalog> catalog : roots) {
+		std::string name = catalog->getName();
+		if (matchMask(name, mask, 0, 0)) {
+			result.push_back(catalog);
+		}
+	}
+
+	return result;
+}
+
+bool Drive::matchMask(const std::string& str, const std::string& mask, int i, int j)
+{
+	if (i == str.size() && j == mask.size()) return true;
+	if (j == mask.size()) return false;
+
+	if (mask[j] == '*') {
+		if (matchMask(str, mask, i, j + 1)) return true;
+		if (i < str.size() && matchMask(str, mask, i + 1, j)) return true;
+		return false;
+	}
+
+	if (mask[j] == '?') {
+		if (i < str.size()) return matchMask(str, mask, i + 1, j + 1);
+		else return false;
+	}
+
+	if (i < str.size() && str[i] == mask[j])
+		return matchMask(str, mask, i + 1, j + 1);
+
+	return false;
 }

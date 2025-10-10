@@ -1,13 +1,7 @@
-#pragma once
-
 #include "File.h"
 
-File::File(std::string name)
+File::File(std::string name_)
 {
-	this->name = name;
-}
-
-void File::printContent() {
-	printName();
-	std::cout << data << "\n";
+	name = name_;
+	typeCode = 0;
 }
