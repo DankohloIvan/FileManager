@@ -2,24 +2,21 @@
 
 int main() {
 	FileManager fileManager;
-	fileManager.AddDrive(new Drive("Disk"));
+	fileManager.createDisk("Disk");
 	fileManager.setCurrentDrive(0);
-	Drive* drive = fileManager.getCurrentDrive();
-
-
-	/*fileManager.printCurrentCatalog();*/
 
 	fileManager.createFolder("Base_0");
 	fileManager.createFolder("Base_1");
 	fileManager.createFolder("Base_2");
+	fileManager.createFile("File");
 
-	//fileManager.createFolder("Child");
-	//fileManager.setIndex(0);
-	//fileManager.setCurrentCatalog();
+	fileManager.setIndex(0);
+	fileManager.setCurrentCatalog();
+	fileManager.createFolder("Child_0");
+	fileManager.createFolder("Child_1");
+	fileManager.createFolder("Child_2");
 
-	//fileManager.createFolder("Child^2");
-	//fileManager.setIndex(0);
-	//fileManager.setCurrentCatalog();
+	fileManager.goBack();
 
 	fileManager.menu();
 
