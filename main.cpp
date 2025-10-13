@@ -11,7 +11,7 @@ int main() {
 	fileManager.createFile("File");
 
 	fileManager.setIndex(0);
-	fileManager.setCurrentCatalog();
+	fileManager.goToSelectedCatalog();
 	fileManager.createFolder("Child_0");
 	fileManager.createFolder("Child_1");
 	fileManager.createFolder("Child_2");

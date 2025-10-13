@@ -17,7 +17,7 @@ public:
 	void createFolder(std::string name);
 	void createDisk(std::string name);
 	void setCurrentDrive(int index);
-	void setCurrentCatalog();
+	void openSelectedCatalog();
 	void goBack();
 	void renameCatalog(std::string newName);
 	void removeSelectedFolder();
