@@ -32,7 +32,7 @@ void FileManager::setCurrentDrive(int index)
 	currentDrive = drives[index];
 }
 
-void FileManager::setCurrentCatalog()
+void FileManager::goToSelectedCatalog()
 {
 	currentDrive->setCurrentFolder(selectedIndex);
 	currentCatalog = currentDrive->getCurrentCatalog();
@@ -176,7 +176,7 @@ void FileManager::menu()
 				break;
 			}
 			case 4: {
-				setCurrentCatalog();
+				goToSelectedCatalog();
 				break;
 			}
 			case 5: {
